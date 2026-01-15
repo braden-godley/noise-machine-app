@@ -19,7 +19,7 @@ class SoundController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'required|string|max:255',
-            'file' => 'required|file|mimes:mp3,wav',
+            'file' => 'required|file|mimes:mp3,wav,ogg',
         ]);
 
         $file = $request->file('file');
