@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\SoundController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
@@ -14,6 +15,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
+
+    Route::get('sounds/create', function () {
+        return Inertia::render('sounds/create', [
+            'csrfToken' => csrf_token(),
+        ]);
+    })->name('sounds.create');
+
+    Route::post('sounds', [SoundController::class, 'store'])->name('sounds.store');
 });
 
 require __DIR__.'/settings.php';
