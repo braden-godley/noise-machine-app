@@ -5,13 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\Sound;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Inertia;
 use Ramsey\Uuid\Uuid;
 
 class SoundController extends Controller
 {
     public function index()
     {
-        return Sound::all();
+        return Inertia::render('sounds/index', [
+            'sounds' => Sound::latest()->get(),
+        ]);
     }
 
     public function store(Request $request)

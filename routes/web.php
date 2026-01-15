@@ -16,6 +16,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
 
+    Route::get('sounds', [SoundController::class, 'index'])->name('sounds.index');
+
     Route::get('sounds/create', function () {
         return Inertia::render('sounds/create', [
             'csrfToken' => csrf_token(),
