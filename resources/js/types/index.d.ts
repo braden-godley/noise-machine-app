@@ -7,7 +7,7 @@ export interface Auth {
 
 export interface BreadcrumbItem {
     title: string;
-    href: string;
+    href: NonNullable<InertiaLinkProps['href']>;
 }
 
 export interface NavGroup {

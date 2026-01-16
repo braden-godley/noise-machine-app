@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
+import { toUrl } from '@/lib/utils';
 import { index as soundsIndex } from '@/routes/sounds';
 import { create as soundsCreate } from '@/routes/sounds';
 import { type BreadcrumbItem } from '@/types';
@@ -101,7 +102,7 @@ export default function SoundsIndex() {
                         </p>
                     </div>
                     <Button asChild>
-                        <a href={soundsCreate()}>Upload Sound</a>
+                        <a href={toUrl(soundsCreate())}>Upload Sound</a>
                     </Button>
                 </div>
 
@@ -117,7 +118,7 @@ export default function SoundsIndex() {
                             </p>
                         </div>
                         <Button asChild>
-                            <a href={soundsCreate()}>Upload Sound</a>
+                            <a href={toUrl(soundsCreate())}>Upload Sound</a>
                         </Button>
                     </div>
                 ) : (
