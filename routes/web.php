@@ -25,6 +25,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('sounds.create');
 
     Route::post('sounds', [SoundController::class, 'store'])->name('sounds.store');
+    Route::delete('sounds/{sound}', [SoundController::class, 'destroy'])->name('sounds.destroy');
 });
 
 require __DIR__.'/settings.php';

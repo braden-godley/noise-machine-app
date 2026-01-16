@@ -38,4 +38,23 @@ class SoundController extends Controller
         ]);
         return $sound;
     }
+
+    public function destroy(Sound $sound)
+    {
+        // Delete the file from storage
+        if ($sound->file) {
+            Storage::disk('public')->delete($sound->file);
+        }
+
+        // If this sound is currently set on the noise machine, clear it
+        $machine = \App\Models\NoiseMachine::first();
+        if ($machine && $machine->sound_id === $sound->id) {
+            $machine->sound_id = null;
+            $machine->save();
+        }
+
+        $sound->delete();
+
+        return redirect()->route('sounds.index');
+    }
 }

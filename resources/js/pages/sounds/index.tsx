@@ -1,13 +1,18 @@
-import { Head, usePage } from '@inertiajs/react';
-import { Pause, Play, Volume2 } from 'lucide-react';
+import { Head, router, usePage } from '@inertiajs/react';
+import { MoreVertical, Pause, Play, Trash2, Volume2 } from 'lucide-react';
 import { useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import AppLayout from '@/layouts/app-layout';
 import { toUrl } from '@/lib/utils';
-import { index as soundsIndex } from '@/routes/sounds';
-import { create as soundsCreate } from '@/routes/sounds';
+import { index as soundsIndex, create as soundsCreate, destroy as soundsDestroy } from '@/routes/sounds';
 import { type BreadcrumbItem } from '@/types';
 
 interface Sound {
@@ -32,6 +37,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 function SoundCard({ sound }: { sound: Sound }) {
     const [isPlaying, setIsPlaying] = useState(false);
+    const [isDeleting, setIsDeleting] = useState(false);
     const audioRef = useRef<HTMLAudioElement>(null);
 
     const togglePlay = () => {
@@ -49,6 +55,18 @@ function SoundCard({ sound }: { sound: Sound }) {
         setIsPlaying(false);
     };
 
+    const handleDelete = () => {
+        if (!confirm(`Are you sure you want to delete "${sound.name}"?`)) {
+            return;
+        }
+
+        setIsDeleting(true);
+        router.delete(soundsDestroy({ sound: sound.id }).url, {
+            preserveScroll: true,
+            onFinish: () => setIsDeleting(false),
+        });
+    };
+
     return (
         <Card className="group relative overflow-hidden transition-all hover:shadow-lg">
             <CardHeader className="pb-3">
@@ -64,24 +82,43 @@ function SoundCard({ sound }: { sound: Sound }) {
             </CardHeader>
             <CardContent>
                 <audio ref={audioRef} src={sound.file_url} onEnded={handleEnded} />
-                <Button
-                    onClick={togglePlay}
-                    variant="outline"
-                    size="lg"
-                    className="w-full gap-2"
-                >
-                    {isPlaying ? (
-                        <>
-                            <Pause className="size-5" />
-                            Stop
-                        </>
-                    ) : (
-                        <>
-                            <Play className="size-5" />
-                            Play
-                        </>
-                    )}
-                </Button>
+                <div className="flex gap-2">
+                    <Button
+                        onClick={togglePlay}
+                        variant="outline"
+                        size="lg"
+                        className="flex-1 gap-2"
+                    >
+                        {isPlaying ? (
+                            <>
+                                <Pause className="size-5" />
+                                Stop
+                            </>
+                        ) : (
+                            <>
+                                <Play className="size-5" />
+                                Play
+                            </>
+                        )}
+                    </Button>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="outline" size="lg" className="px-3">
+                                <MoreVertical className="size-5" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuItem
+                                variant="destructive"
+                                onClick={handleDelete}
+                                disabled={isDeleting}
+                            >
+                                <Trash2 className="size-4" />
+                                {isDeleting ? 'Deleting...' : 'Delete'}
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </div>
             </CardContent>
         </Card>
     );
