@@ -1,6 +1,5 @@
 import { Head, usePage } from '@inertiajs/react';
-import { Pause, Play, Volume2 } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { Volume2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -30,44 +29,8 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 function SoundCard({ sound }: { sound: Sound }) {
-    const audioRef = useRef<HTMLAudioElement>(null);
-    const [isPlaying, setIsPlaying] = useState(false);
-    const [progress, setProgress] = useState(0);
-
-    const togglePlay = () => {
-        if (!audioRef.current) return;
-
-        if (isPlaying) {
-            audioRef.current.pause();
-        } else {
-            audioRef.current.play();
-        }
-        setIsPlaying(!isPlaying);
-    };
-
-    const handleTimeUpdate = () => {
-        if (!audioRef.current) return;
-        const current = audioRef.current.currentTime;
-        const duration = audioRef.current.duration;
-        setProgress((current / duration) * 100);
-    };
-
-    const handleEnded = () => {
-        setIsPlaying(false);
-        setProgress(0);
-    };
-
-    const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (!audioRef.current) return;
-        const rect = e.currentTarget.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const percentage = x / rect.width;
-        audioRef.current.currentTime = percentage * audioRef.current.duration;
-    };
-
     return (
         <Card className="group relative overflow-hidden transition-all hover:shadow-lg">
-            <div className="absolute inset-0 bg-gradient-to-br from-violet-500/5 via-transparent to-fuchsia-500/5 opacity-0 transition-opacity group-hover:opacity-100" />
             <CardHeader className="pb-3">
                 <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
@@ -79,49 +42,8 @@ function SoundCard({ sound }: { sound: Sound }) {
                     </div>
                 </div>
             </CardHeader>
-            <CardContent className="space-y-3">
-                <audio
-                    ref={audioRef}
-                    src={sound.file_url}
-                    onTimeUpdate={handleTimeUpdate}
-                    onEnded={handleEnded}
-                    preload="metadata"
-                />
-
-                {/* Progress bar */}
-                <div
-                    className="h-1.5 cursor-pointer overflow-hidden rounded-full bg-muted"
-                    onClick={handleSeek}
-                    role="slider"
-                    aria-valuenow={progress}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    tabIndex={0}
-                >
-                    <div
-                        className="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 transition-all"
-                        style={{ width: `${progress}%` }}
-                    />
-                </div>
-
-                {/* Play/Pause button */}
-                <Button
-                    onClick={togglePlay}
-                    variant={isPlaying ? 'secondary' : 'default'}
-                    className="w-full gap-2"
-                >
-                    {isPlaying ? (
-                        <>
-                            <Pause className="size-4" />
-                            Pause
-                        </>
-                    ) : (
-                        <>
-                            <Play className="size-4" />
-                            Play
-                        </>
-                    )}
-                </Button>
+            <CardContent>
+                <audio src={sound.file_url} controls className="w-full" />
             </CardContent>
         </Card>
     );

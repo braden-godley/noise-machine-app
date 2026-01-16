@@ -15,6 +15,7 @@ class Sound extends Model
 
     public function getFileUrlAttribute()
     {
-        return Storage::url($this->file);
+        // Use relative URL to avoid issues with different domains/ports
+        return '/storage/' . $this->file;
     }
 }
