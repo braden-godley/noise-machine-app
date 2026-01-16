@@ -24,7 +24,7 @@ export default function CreateSound() {
                 <div>
                     <h1 className="text-xl font-semibold">Upload Sound</h1>
                     <p className="text-sm text-muted-foreground">
-                        Add a name, description, and an MP3, WAV, or OGG file.
+                        Add a name and an MP3, WAV, or OGG file.
                     </p>
                 </div>
                 <form
@@ -42,15 +42,6 @@ export default function CreateSound() {
                             required
                             maxLength={255}
                             className="rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm"
-                        />
-                    </label>
-                    <label className="flex flex-col gap-2 text-sm font-medium">
-                        Description
-                        <textarea
-                            name="description"
-                            required
-                            maxLength={255}
-                            className="min-h-[120px] rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm"
                         />
                     </label>
                     <label className="flex flex-col gap-2 text-sm font-medium">

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Storage;
 
 class Sound extends Model
 {
-    protected $fillable = ['name', 'description', 'file'];
+    protected $fillable = ['name', 'file'];
 
     protected $table = 'sounds';
 

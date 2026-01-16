@@ -21,19 +21,16 @@ class NoiseMachineTest extends TestCase
         // Create some test sounds
         $this->sound1 = Sound::create([
             'name' => 'Test Sound 1',
-            'description' => 'First test sound',
             'file' => 'test1.mp3',
         ]);
 
         $this->sound2 = Sound::create([
             'name' => 'Test Sound 2',
-            'description' => 'Second test sound',
             'file' => 'test2.mp3',
         ]);
 
         $this->sound3 = Sound::create([
             'name' => 'Test Sound 3',
-            'description' => 'Third test sound',
             'file' => 'test3.mp3',
         ]);
     }

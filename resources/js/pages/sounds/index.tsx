@@ -3,7 +3,7 @@ import { MoreVertical, Pause, Play, Trash2, Volume2 } from 'lucide-react';
 import { useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -18,7 +18,6 @@ import { type BreadcrumbItem } from '@/types';
 interface Sound {
     id: number;
     name: string;
-    description: string;
     file: string;
     file_url: string;
     created_at: string;
@@ -73,7 +72,6 @@ function SoundCard({ sound }: { sound: Sound }) {
                 <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
                         <CardTitle className="truncate text-lg">{sound.name}</CardTitle>
-                        <CardDescription className="mt-1 line-clamp-2">{sound.description}</CardDescription>
                     </div>
                     <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400">
                         <Volume2 className="size-5" />

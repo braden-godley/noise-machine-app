@@ -21,7 +21,6 @@ class SoundController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'description' => 'required|string|max:255',
             'file' => 'required|file|mimes:mp3,wav,ogg',
         ]);
 
@@ -33,7 +32,6 @@ class SoundController extends Controller
 
         $sound = Sound::create([
             'name' => $validated['name'],
-            'description' => $validated['description'],
             'file' => $filename,
         ]);
         return $sound;
