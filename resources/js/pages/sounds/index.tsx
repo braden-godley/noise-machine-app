@@ -1,5 +1,6 @@
 import { Head, usePage } from '@inertiajs/react';
-import { Volume2 } from 'lucide-react';
+import { Pause, Play, Volume2 } from 'lucide-react';
+import { useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -29,6 +30,24 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 function SoundCard({ sound }: { sound: Sound }) {
+    const [isPlaying, setIsPlaying] = useState(false);
+    const audioRef = useRef<HTMLAudioElement>(null);
+
+    const togglePlay = () => {
+        if (!audioRef.current) return;
+
+        if (isPlaying) {
+            audioRef.current.pause();
+        } else {
+            audioRef.current.play();
+        }
+        setIsPlaying(!isPlaying);
+    };
+
+    const handleEnded = () => {
+        setIsPlaying(false);
+    };
+
     return (
         <Card className="group relative overflow-hidden transition-all hover:shadow-lg">
             <CardHeader className="pb-3">
@@ -43,7 +62,25 @@ function SoundCard({ sound }: { sound: Sound }) {
                 </div>
             </CardHeader>
             <CardContent>
-                <audio src={sound.file_url} controls className="w-full" />
+                <audio ref={audioRef} src={sound.file_url} onEnded={handleEnded} />
+                <Button
+                    onClick={togglePlay}
+                    variant="outline"
+                    size="lg"
+                    className="w-full gap-2"
+                >
+                    {isPlaying ? (
+                        <>
+                            <Pause className="size-5" />
+                            Stop
+                        </>
+                    ) : (
+                        <>
+                            <Play className="size-5" />
+                            Play
+                        </>
+                    )}
+                </Button>
             </CardContent>
         </Card>
     );
