@@ -1,4 +1,4 @@
-import { Head, router, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import { MoreVertical, Pause, Play, Trash2, Volume2 } from 'lucide-react';
 import { useRef, useState } from 'react';
 
@@ -137,7 +137,7 @@ export default function SoundsIndex() {
                         </p>
                     </div>
                     <Button asChild>
-                        <a href={toUrl(soundsCreate())}>Upload Sound</a>
+                        <Link href={toUrl(soundsCreate())}>Upload Sound</Link>
                     </Button>
                 </div>
 
@@ -153,7 +153,7 @@ export default function SoundsIndex() {
                             </p>
                         </div>
                         <Button asChild>
-                            <a href={toUrl(soundsCreate())}>Upload Sound</a>
+                            <Link href={toUrl(soundsCreate())}>Upload Sound</Link>
                         </Button>
                     </div>
                 ) : (

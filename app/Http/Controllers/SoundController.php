@@ -30,11 +30,12 @@ class SoundController extends Controller
 
         Storage::disk('public')->put($filename, file_get_contents($file));
 
-        $sound = Sound::create([
+        Sound::create([
             'name' => $validated['name'],
             'file' => $filename,
         ]);
-        return $sound;
+
+        return redirect()->route('sounds.index');
     }
 
     public function destroy(Sound $sound)

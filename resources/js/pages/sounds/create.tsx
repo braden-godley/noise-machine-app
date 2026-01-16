@@ -1,11 +1,8 @@
-import { Head, usePage } from '@inertiajs/react';
+import { Head, useForm } from '@inertiajs/react';
+import { FormEvent, useState } from 'react';
 
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
-
-type CreateSoundPageProps = {
-    csrfToken: string;
-};
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -15,7 +12,35 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 export default function CreateSound() {
-    const { csrfToken } = usePage<CreateSoundPageProps>().props;
+    const [generalError, setGeneralError] = useState<string | null>(null);
+    const { data, setData, post, processing, errors } = useForm<{
+        name: string;
+        file: File | null;
+    }>({
+        name: '',
+        file: null,
+    });
+
+    const handleSubmit = (e: FormEvent) => {
+        e.preventDefault();
+        setGeneralError(null);
+        post('/sounds', {
+            onError: (errors) => {
+                // Check for file size related errors
+                if (errors.file) {
+                    const fileError = errors.file.toLowerCase();
+                    if (fileError.includes('large') || fileError.includes('size') || fileError.includes('max')) {
+                        setGeneralError('The file is too large. Please choose a smaller file.');
+                        return;
+                    }
+                }
+                // Check for general upload errors (e.g., PHP max upload size exceeded)
+                if (Object.keys(errors).length === 0) {
+                    setGeneralError('Upload failed. The file may be too large.');
+                }
+            },
+        });
+    };
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
@@ -28,38 +53,54 @@ export default function CreateSound() {
                     </p>
                 </div>
                 <form
-                    action="/sounds"
-                    method="post"
-                    encType="multipart/form-data"
+                    onSubmit={handleSubmit}
                     className="flex max-w-2xl flex-col gap-4"
                 >
-                    <input type="hidden" name="_token" value={csrfToken} />
+                    {generalError && (
+                        <div className="rounded-md border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive">
+                            {generalError}
+                        </div>
+                    )}
                     <label className="flex flex-col gap-2 text-sm font-medium">
                         Name
                         <input
                             type="text"
-                            name="name"
+                            value={data.name}
+                            onChange={(e) => setData('name', e.target.value)}
                             required
                             maxLength={255}
                             className="rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm"
                         />
+                        {errors.name && (
+                            <span className="text-sm text-destructive">{errors.name}</span>
+                        )}
                     </label>
                     <label className="flex flex-col gap-2 text-sm font-medium">
                         Sound file
                         <input
                             type="file"
-                            name="file"
+                            onChange={(e) => setData('file', e.target.files?.[0] ?? null)}
                             accept=".mp3,.wav,.ogg"
                             required
                             className="rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm"
                         />
+                        {errors.file && (
+                            <span className="text-sm text-destructive">
+                                {errors.file.toLowerCase().includes('large') ||
+                                errors.file.toLowerCase().includes('size') ||
+                                errors.file.toLowerCase().includes('max')
+                                    ? 'The file is too large. Please choose a smaller file.'
+                                    : errors.file}
+                            </span>
+                        )}
                     </label>
                     <div>
                         <button
                             type="submit"
-                            className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm"
+                            disabled={processing}
+                            className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm disabled:opacity-50"
                         >
-                            Upload
+                            {processing ? 'Uploading...' : 'Upload'}
                         </button>
                     </div>
                 </form>
