@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\NoiseMachine;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -26,5 +27,8 @@ class DatabaseSeeder extends Seeder
             'email' => 'braden@bgodley.com',
             'password' => Hash::make('qnc7hak@jtu3YWU-emt'),
         ]);
+
+        // Initialize the NoiseMachine singleton
+        NoiseMachine::instance();
     }
 }
