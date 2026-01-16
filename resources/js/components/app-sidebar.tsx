@@ -13,7 +13,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
+import { player } from '@/routes';
 import { index as soundsIndex } from '@/routes/sounds';
 import { type NavItem } from '@/types';
 
@@ -21,29 +21,18 @@ import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Dashboard',
-        href: dashboard(),
+        title: 'Player',
+        href: player.url(),
         icon: LayoutGrid,
     },
     {
         title: 'Sounds',
-        href: soundsIndex(),
+        href: soundsIndex.url(),
         icon: Volume2,
     },
 ];
 
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: Folder,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
-    },
-];
+const footerNavItems: NavItem[] = [];
 
 export function AppSidebar() {
     return (
@@ -52,7 +41,7 @@ export function AppSidebar() {
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link href={dashboard()} prefetch>
+                            <Link href={player.url()} prefetch>
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>

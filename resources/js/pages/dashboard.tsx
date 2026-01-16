@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Slider } from '@/components/ui/slider';
 import AppLayout from '@/layouts/app-layout';
-import { dashboard } from '@/routes';
+import { player } from '@/routes';
 import { type BreadcrumbItem } from '@/types';
 
 interface Sound {
@@ -27,8 +27,8 @@ interface NoiseMachineState {
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
-        title: 'Dashboard',
-        href: dashboard().url,
+        title: 'Player',
+        href: player.url(),
     },
 ];
 

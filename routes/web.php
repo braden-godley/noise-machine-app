@@ -12,9 +12,9 @@ Route::get('/', function () {
 })->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('dashboard', function () {
+    Route::get('player', function () {
         return Inertia::render('dashboard');
-    })->name('dashboard');
+    })->name('player');
 
     Route::get('sounds', [SoundController::class, 'index'])->name('sounds.index');
 
